@@ -1228,15 +1228,375 @@ kbd {
   color: var(--bm-text-muted);
 }
 
-/* Responsive */
+/* Responsive & Mobile Optimization */
 @media (max-width: 768px) {
+  .app-wrapper {
+    padding: 0.85rem 0.85rem 3rem 0.85rem;
+  }
+
+  .ambient-glow {
+    width: 100%;
+    height: 350px;
+    top: -50px;
+  }
+
+  .ambient-glow.glow-2 {
+    display: none;
+  }
+
+  /* Navbar */
   .bm-navbar {
+    top: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    margin-bottom: 2rem;
     border-radius: var(--radius-md);
   }
+
+  .brand-title {
+    font-size: 0.95rem;
+  }
+
+  .brand-logo-icon {
+    width: 26px;
+    height: 26px;
+  }
+
   .nav-center {
     display: none;
   }
+
+  .speed-toggle-wrap {
+    padding: 0.2rem 0.5rem;
+  }
+
+  .speed-label {
+    display: none;
+  }
+
+  .bm-icon-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Hero */
+  .bm-hero {
+    margin-bottom: 2rem;
+  }
+
+  .hero-tag {
+    font-size: 0.68rem;
+    padding: 0.25rem 0.75rem;
+    margin-bottom: 0.85rem;
+  }
+
   .hero-headline {
-    font-size: 1.85rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+
+  .hero-subtext {
+    font-size: 0.88rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+  }
+
+  /* Chapter Switcher Tabs - Horizontal Touch Scroll on Mobile */
+  .bm-chapter-tabs {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.65rem;
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .bm-chapter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .chapter-tab-btn {
+    min-width: 190px;
+    max-width: 220px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    padding: 0.75rem 0.95rem;
+  }
+
+  .tab-title {
+    font-size: 0.85rem;
+  }
+
+  /* Master Audio Hub */
+  .bm-master-hub {
+    padding: 1.2rem 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .hub-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .hub-header h3 {
+    font-size: 1.1rem;
+  }
+
+  .hub-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .hub-card {
+    padding: 1.1rem;
+  }
+
+  .hub-card-header h4 {
+    font-size: 1rem;
+  }
+
+  .hub-card-header p {
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .audio-with-speed {
+    gap: 0.45rem;
+  }
+
+  .audio-with-speed audio {
+    height: 38px;
+  }
+
+  .player-speed-btn {
+    height: 36px;
+    min-width: 44px;
+    font-size: 0.76rem;
+  }
+
+  /* Workspace Filter Bar */
+  .bm-workspace-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .bm-search-wrap {
+    min-width: 100%;
+  }
+
+  .bm-search-wrap input {
+    padding: 0.65rem 2.5rem 0.65rem 2.4rem;
+    font-size: 0.88rem;
+  }
+
+  .search-shortcut {
+    display: none;
+  }
+
+  .bm-view-switch {
+    width: 100%;
+  }
+
+  .view-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0.55rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  /* Section Navigation */
+  .bm-section-nav {
+    gap: 0.45rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .nav-pill {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.85rem;
+  }
+
+  .pane-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Mobile Card Transformation for Table View */
+  .table-responsive {
+    overflow-x: visible;
+  }
+
+  .dib-vocab-table,
+  .dib-vocab-table thead,
+  .dib-vocab-table tbody,
+  .dib-vocab-table tr,
+  .dib-vocab-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .dib-vocab-table thead {
+    display: none;
+  }
+
+  .section-table-header {
+    padding: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .sec-title-text {
+    font-size: 1.05rem;
+  }
+
+  .sec-audio-wrapper {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sec-audio-wrapper .audio-with-speed {
+    flex: 1;
+    width: 100%;
+  }
+
+  .dib-vocab-row {
+    padding: 0.95rem 1rem;
+    border-bottom: 1px solid var(--bm-border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .dib-vocab-table td {
+    padding: 0 !important;
+    border: none !important;
+  }
+
+  .td-german .cell-flex {
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .term-de {
+    font-size: 1.05rem;
+    flex: 1;
+  }
+
+  .td-english {
+    padding-left: 2.75rem !important;
+    margin-top: -0.35rem;
+  }
+
+  .term-en {
+    font-size: 0.9rem;
+    color: var(--bm-text-secondary);
+  }
+
+  .td-sentence-de {
+    background: var(--bm-surface-subtle);
+    padding: 0.75rem 0.85rem !important;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--bm-border-subtle);
+    margin-top: 0.25rem;
+  }
+
+  .sent-de {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .td-sentence-en {
+    padding-left: 2.75rem !important;
+    margin-top: 0.25rem;
+  }
+
+  .sent-en {
+    font-size: 0.84rem;
+  }
+
+  .btn-play-audio {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+
+  /* Flashcards Mobile */
+  .bm-flashcard-deck {
+    max-width: 100%;
+    margin: 1rem auto;
+  }
+
+  .bm-card {
+    min-height: 300px;
+  }
+
+  .card-side {
+    padding: 1.85rem 1.25rem;
+  }
+
+  .term-display {
+    font-size: 1.75rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .meaning-display {
+    font-size: 1.3rem;
+  }
+
+  .example-glass-box {
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .ex-de {
+    font-size: 0.95rem;
+  }
+
+  .ex-en {
+    font-size: 0.85rem;
+  }
+
+  .card-tip {
+    display: none;
+  }
+
+  .deck-nav-row {
+    gap: 0.5rem;
+  }
+
+  .deck-nav-row .bm-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 0.65rem 0.5rem;
+    font-size: 0.82rem;
+  }
+
+  .deck-shortcuts {
+    display: none;
+  }
+
+  /* Footer */
+  .bm-footer {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.76rem;
   }
 }
+
