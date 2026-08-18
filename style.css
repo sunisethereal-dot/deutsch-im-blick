@@ -519,6 +519,117 @@ body {
   padding: 0.58rem 1rem;
 }
 
+/* Custom Modern Audio Player */
+.custom-audio-player {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--bm-surface);
+  border: 1px solid var(--bm-border-medium);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+  transition: var(--transition);
+}
+
+.custom-audio-player:hover {
+  border-color: var(--bm-border-highlight);
+}
+
+.custom-audio-player audio {
+  display: none !important;
+}
+
+.cap-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.cap-play-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: var(--radius-full);
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.cap-play-btn:hover {
+  background: #e4e4e7;
+  transform: scale(1.05);
+}
+
+.cap-play-btn .icon-pause {
+  display: none;
+}
+
+.cap-play-btn.is-playing .icon-play {
+  display: none;
+}
+
+.cap-play-btn.is-playing .icon-pause {
+  display: block;
+}
+
+.cap-timeline-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.cap-scrubber {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: height 0.15s ease;
+}
+
+.cap-scrubber:hover {
+  height: 8px;
+}
+
+.cap-fill {
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+  border-radius: var(--radius-full);
+  transition: width 0.1s linear;
+}
+
+.cap-time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--bm-text-muted);
+}
+
+.cap-time {
+  letter-spacing: 0.02em;
+}
+
+.cap-speed-btn {
+  flex-shrink: 0;
+  height: 32px;
+  min-width: 42px;
+  padding: 0 0.5rem;
+}
+
 /* Audio Player Container with Speed Increaser */
 .audio-with-speed {
   display: flex;
@@ -532,6 +643,8 @@ body {
   height: 36px;
   filter: var(--bm-audio-filter);
   opacity: 0.9;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .player-speed-btn {

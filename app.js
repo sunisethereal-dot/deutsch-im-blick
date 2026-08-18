@@ -40,6 +40,8 @@ class DeutschImBlickApp {
   }
 
   setupDOM() {
+    this.initCustomAudioPlayers();
+
     // Theme toggle
     const themeBtn = document.getElementById('themeToggle');
     const savedTheme = localStorage.getItem('dib_theme') || 'dark';
@@ -402,6 +404,103 @@ class DeutschImBlickApp {
         audio.playbackRate = nextSpeed;
       });
     });
+  }
+
+  initCustomAudioPlayers() {
+    this.setupCustomPlayer('Official', 'masterOfficialAudio', 'playOfficialBtn', 'scrubberOfficial', 'fillOfficial', 'timeCurOfficial', 'timeDurOfficial', 'speedOfficialBtn');
+    this.setupCustomPlayer('Continuous', 'masterContinuousAudio', 'playContinuousBtn', 'scrubberContinuous', 'fillContinuous', 'timeCurContinuous', 'timeDurContinuous', 'speedContinuousBtn');
+  }
+
+  formatAudioTime(seconds) {
+    if (isNaN(seconds) || seconds < 0) return '0:00';
+    const m = Math.floor(seconds / 60);
+    const s = Math.floor(seconds % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  }
+
+  setupCustomPlayer(prefix, audioId, playBtnId, scrubberId, fillId, curTimeId, durTimeId, speedBtnId) {
+    const audio = document.getElementById(audioId);
+    const playBtn = document.getElementById(playBtnId);
+    const scrubber = document.getElementById(scrubberId);
+    const fill = document.getElementById(fillId);
+    const curTime = document.getElementById(curTimeId);
+    const durTime = document.getElementById(durTimeId);
+    const speedBtn = document.getElementById(speedBtnId);
+
+    if (!audio || !playBtn) return;
+
+    playBtn.addEventListener('click', () => {
+      if (this.activeAudio && this.activeAudio !== audio) {
+        this.activeAudio.pause();
+      }
+      if (audio.paused) {
+        audio.play().catch(e => console.warn('Play error:', e));
+        this.activeAudio = audio;
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener('play', () => {
+      playBtn.classList.add('is-playing');
+    });
+
+    audio.addEventListener('pause', () => {
+      playBtn.classList.remove('is-playing');
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        const pct = (audio.currentTime / audio.duration) * 100;
+        if (fill) fill.style.width = `${pct}%`;
+        if (curTime) curTime.textContent = this.formatAudioTime(audio.currentTime);
+      }
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      if (durTime && audio.duration) {
+        durTime.textContent = this.formatAudioTime(audio.duration);
+      }
+    });
+
+    audio.addEventListener('durationchange', () => {
+      if (durTime && audio.duration) {
+        durTime.textContent = this.formatAudioTime(audio.duration);
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      playBtn.classList.remove('is-playing');
+      if (fill) fill.style.width = '0%';
+      if (curTime) curTime.textContent = '0:00';
+    });
+
+    if (scrubber) {
+      scrubber.addEventListener('click', (e) => {
+        const rect = scrubber.getBoundingClientRect();
+        const pos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        if (audio.duration) {
+          audio.currentTime = pos * audio.duration;
+        }
+      });
+    }
+
+    if (speedBtn) {
+      const speedSteps = [0.75, 1.0, 1.25, 1.5, 1.75, 2.0];
+      speedBtn.addEventListener('click', () => {
+        let currentSpeed = parseFloat(speedBtn.getAttribute('data-speed') || '1.0');
+        let nextIdx = (speedSteps.indexOf(currentSpeed) + 1) % speedSteps.length;
+        if (nextIdx === -1) nextIdx = 1;
+        let nextSpeed = speedSteps[nextIdx];
+
+        speedBtn.setAttribute('data-speed', nextSpeed);
+        speedBtn.textContent = `${nextSpeed}x`;
+        speedBtn.classList.toggle('active-boost', nextSpeed > 1.0);
+        speedBtn.classList.toggle('active-slow', nextSpeed < 1.0);
+
+        audio.playbackRate = nextSpeed;
+      });
+    }
   }
 
   renderFlashcard(items) {

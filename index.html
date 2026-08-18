@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <!-- Ambient background glow effect -->
@@ -89,9 +89,24 @@
               <p>Full-length audio merged directly from the original course repository.</p>
             </div>
             <div class="hub-card-controls">
-              <div class="audio-with-speed">
-                <audio id="masterOfficialAudio" controls preload="metadata"></audio>
-                <button class="player-speed-btn" title="Cycle playback speed" data-speed="1.0">1.0x</button>
+              <div class="custom-audio-player" id="playerOfficial">
+                <audio id="masterOfficialAudio" preload="metadata"></audio>
+                <div class="cap-controls">
+                  <button class="cap-play-btn" id="playOfficialBtn" title="Play/Pause Recording">
+                    <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                  </button>
+                  <div class="cap-timeline-box">
+                    <div class="cap-scrubber" id="scrubberOfficial">
+                      <div class="cap-fill" id="fillOfficial"></div>
+                    </div>
+                    <div class="cap-time-row">
+                      <span id="timeCurOfficial" class="cap-time">0:00</span>
+                      <span id="timeDurOfficial" class="cap-time cap-dur">13:20</span>
+                    </div>
+                  </div>
+                  <button class="player-speed-btn cap-speed-btn" id="speedOfficialBtn" title="Cycle playback speed" data-speed="1.0">1.0x</button>
+                </div>
               </div>
               <div class="hub-download-row">
                 <a id="downloadOfficialBtn" href="#" download="Kapitel_1_Official_Combined.mp3" class="bm-btn bm-btn-secondary">
@@ -110,9 +125,24 @@
               <p>German words followed sequentially by full example sentences with spaced study pauses.</p>
             </div>
             <div class="hub-card-controls">
-              <div class="audio-with-speed">
-                <audio id="masterContinuousAudio" controls preload="metadata"></audio>
-                <button class="player-speed-btn" title="Cycle playback speed" data-speed="1.0">1.0x</button>
+              <div class="custom-audio-player" id="playerContinuous">
+                <audio id="masterContinuousAudio" preload="metadata"></audio>
+                <div class="cap-controls">
+                  <button class="cap-play-btn" id="playContinuousBtn" title="Play/Pause Continuous Mix">
+                    <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                  </button>
+                  <div class="cap-timeline-box">
+                    <div class="cap-scrubber" id="scrubberContinuous">
+                      <div class="cap-fill" id="fillContinuous"></div>
+                    </div>
+                    <div class="cap-time-row">
+                      <span id="timeCurContinuous" class="cap-time">0:00</span>
+                      <span id="timeDurContinuous" class="cap-time cap-dur">30:10</span>
+                    </div>
+                  </div>
+                  <button class="player-speed-btn cap-speed-btn" id="speedContinuousBtn" title="Cycle playback speed" data-speed="1.0">1.0x</button>
+                </div>
               </div>
               <div class="hub-download-row">
                 <a id="downloadContinuousBtn" href="#" download="Kapitel_1_Vocab_and_Sentences.mp3" class="bm-btn bm-btn-primary">
@@ -241,6 +271,6 @@
     </footer>
   </div>
 
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
