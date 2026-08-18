@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deutsch im Blick — AI-Enhanced Vocabulary & Audio</title>
+  <meta name="description" content="AI-native German vocabulary learning platform inspired by BridgeMind design system with neural audio and interactive sentence context.">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+  <!-- Ambient background glow effect -->
+  <div class="ambient-glow"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- App Wrapper -->
+  <div class="app-wrapper">
+    <!-- BridgeMind Style Glass Nav -->
+    <header class="bm-navbar">
+      <div class="nav-left">
+        <div class="brand-badge">
+          <div class="brand-logo-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+              <line x1="4" y1="22" x2="4" y2="15"></line>
+            </svg>
+          </div>
+          <span class="brand-title">Deutsch<span>ImBlick</span></span>
+          <span class="version-tag">AI 2.0</span>
+        </div>
+      </div>
+
+      <div class="nav-center">
+        <div class="live-pill" id="navChapterPill">
+          <span class="pulse-dot"></span>
+          <span id="navChapterText">Kapitel 1: Würzburg</span>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <div class="speed-toggle-wrap">
+          <span class="speed-label">Speed</span>
+          <select id="playbackSpeed" class="bm-select">
+            <option value="0.75">0.75x</option>
+            <option value="1.0" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+          </select>
+        </div>
+        <button id="themeToggle" class="bm-icon-btn" title="Toggle Theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bm-hero">
+      <div class="hero-tag">
+        <span class="sparkle">✦</span> AI-Native Language Engineering
+      </div>
+      <h1 class="hero-headline">Master German Vocabulary with <span class="gradient-text">Neural Audio & Context</span></h1>
+      <p class="hero-subtext">Original UT Austin curriculum augmented with level-appropriate example sentences and instant dual-audio playback.</p>
+
+      <!-- Chapter Tabs Switcher -->
+      <div class="bm-chapter-tabs" id="chapterTabs">
+        <!-- Injected via JS -->
+      </div>
+
+      <!-- Master Audio Suite Hub -->
+      <div class="bm-master-hub">
+        <div class="hub-header">
+          <div class="hub-title-group">
+            <span class="hub-badge">Master Audio Console</span>
+            <h3 id="hubChapterTitle">Chapter 1 Merged Tracks</h3>
+          </div>
+          <span class="hub-mono" id="hubMetaInfo">238 ITEMS &bull; DUAL ENGINE</span>
+        </div>
+
+        <div class="hub-grid">
+          <!-- Official Merged -->
+          <div class="hub-card">
+            <div class="hub-card-header">
+              <span class="hub-chip chip-amber">UT Austin Source</span>
+              <h4>Official Combined Recording</h4>
+              <p>Full-length audio merged directly from the original course repository.</p>
+            </div>
+            <div class="hub-card-controls">
+              <div class="audio-with-speed">
+                <audio id="masterOfficialAudio" controls preload="metadata"></audio>
+                <button class="player-speed-btn" title="Cycle playback speed" data-speed="1.0">1.0x</button>
+              </div>
+              <div class="hub-download-row">
+                <a id="downloadOfficialBtn" href="#" download="Kapitel_1_Official_Combined.mp3" class="bm-btn bm-btn-secondary">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Download Master MP3
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Continuous Mix -->
+          <div class="hub-card">
+            <div class="hub-card-header">
+              <span class="hub-chip chip-white">Enhanced Stream</span>
+              <h4>Continuous Vocab + Sentence Mix</h4>
+              <p>German words followed sequentially by full example sentences with spaced study pauses.</p>
+            </div>
+            <div class="hub-card-controls">
+              <div class="audio-with-speed">
+                <audio id="masterContinuousAudio" controls preload="metadata"></audio>
+                <button class="player-speed-btn" title="Cycle playback speed" data-speed="1.0">1.0x</button>
+              </div>
+              <div class="hub-download-row">
+                <a id="downloadContinuousBtn" href="#" download="Kapitel_1_Vocab_and_Sentences.mp3" class="bm-btn bm-btn-primary">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  Download Learning Mix MP3
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace Controls & Filter Bar -->
+    <section class="bm-workspace-bar">
+      <!-- Search -->
+      <div class="bm-search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search vocabulary, phrases, or example sentences across all chapters..." />
+        <span class="search-shortcut">⌘K</span>
+        <button id="clearSearch" class="btn-clear" style="display: none;">&times;</button>
+      </div>
+
+      <!-- View Switcher -->
+      <div class="bm-view-switch">
+        <button class="view-btn active" data-view="table">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          Matrix View
+        </button>
+        <button class="view-btn" data-view="flashcards">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line></svg>
+          Flashcards
+        </button>
+      </div>
+    </section>
+
+    <!-- Section Pills Nav -->
+    <nav class="bm-section-nav" id="sectionNav">
+      <!-- Dynamic via JS -->
+    </nav>
+
+    <!-- Main Dynamic Container -->
+    <main class="bm-content-main">
+      <!-- Table View -->
+      <section id="tableView" class="view-pane">
+        <div class="pane-meta">
+          <span id="itemCount" class="meta-count">Loading vocabulary...</span>
+          <button id="toggleAllTranslations" class="bm-btn-subtle">
+            <span class="eye-ico">👁️</span> Toggle Sentence Translations
+          </button>
+        </div>
+
+        <div class="vocab-matrix-wrap" id="vocabGrid">
+          <!-- Injected via JS -->
+        </div>
+      </section>
+
+      <!-- Flashcards View -->
+      <section id="flashcardsView" class="view-pane" style="display: none;">
+        <div class="bm-flashcard-deck">
+          <div class="deck-top-bar">
+            <span class="deck-badge" id="fcSectionTag">Section 1</span>
+            <span id="flashcardCounter" class="deck-counter">01 / 238</span>
+          </div>
+
+          <div class="deck-meter">
+            <div class="meter-bar" id="progressFill"></div>
+          </div>
+
+          <!-- Flip Card -->
+          <div class="bm-card-viewport">
+            <div class="bm-card" id="activeFlashcard">
+              <div class="card-side card-front">
+                <span class="card-label">German Term</span>
+                <div class="term-display" id="fcGerman">Hallo!</div>
+                <div class="card-action-row">
+                  <button class="bm-audio-pill" id="fcPlayWordAudio">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                    Listen to Term
+                  </button>
+                </div>
+                <div class="card-tip">Click card or press <kbd>Space</kbd> to reveal translation &amp; example</div>
+              </div>
+
+              <div class="card-side card-back">
+                <span class="card-label">Meaning &amp; Context</span>
+                <div class="meaning-display" id="fcEnglish">Hello!</div>
+                <div class="example-glass-box">
+                  <div class="ex-de" id="fcExampleDe">Hallo, ich bin Lukas aus Berlin.</div>
+                  <div class="ex-en" id="fcExampleEn">Hello, I am Lukas from Berlin.</div>
+                </div>
+                <div class="card-action-row">
+                  <button class="bm-audio-pill pill-secondary" id="fcPlaySentenceAudio">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    Play Example Audio
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="deck-nav-row">
+            <button id="prevCardBtn" class="bm-btn bm-btn-secondary">&larr; Previous</button>
+            <button id="flipCardBtn" class="bm-btn bm-btn-secondary">Flip Card</button>
+            <button id="nextCardBtn" class="bm-btn bm-btn-primary">Next &rarr;</button>
+          </div>
+          <div class="deck-shortcuts">Shortcuts: &larr; / &rarr; navigate &bull; <kbd>Space</kbd> flip &bull; <kbd>A</kbd> word audio &bull; <kbd>S</kbd> sentence audio</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bm-footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <span>&copy; Deutsch im Blick &bull; University of Texas at Austin (COERLL)</span>
+        </div>
+        <div class="footer-right">
+          <span>Complete 4-Chapter Suite &bull; BridgeMind.ai Architecture</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js?v=5"></script>
+</body>
+</html>
